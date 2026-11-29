@@ -5,18 +5,30 @@
     "url": "https://github.com/provascripts"
   },
   "metadata": {
-    "description": "tupelo-honey: antirez-style comments, deep modules and verification inspired by SQLite, for Claude Code.",
-    "version": "0.0.4"
+    "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+    "version": "0.0.5"
   },
   "plugins": [
     {
       "name": "tupelo-honey",
       "source": "./",
-      "description": "Standalone: write less code and craft dense source files with antirez's nine comment kinds, deep modules (Ousterhout), Pike/djb simplicity and verification inspired by SQLite (Hipp); zero-token hooks check debt markers, comment drift and layout diagrams.",
-      "version": "0.0.4",
-      "author": { "name": "provascripts" },
+      "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+      "version": "0.0.5",
+      "author": {
+        "name": "provascripts"
+      },
+      "homepage": "https://github.com/provascripts/tupelo-honey",
+      "repository": "https://github.com/provascripts/tupelo-honey",
       "license": "MIT",
-      "keywords": ["systems-programming", "antirez", "comments", "deep-modules", "differential-fuzzing", "fault-injection"]
+      "keywords": [
+        "systems-programming",
+        "antirez",
+        "comments",
+        "deep-modules",
+        "differential-fuzzing",
+        "fault-injection",
+        "honey"
+      ]
     }
   ]
 }

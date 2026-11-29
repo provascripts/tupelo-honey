@@ -1,0 +1,22 @@
+{
+  "name": "provascripts",
+  "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+  "owner": {
+    "name": "provascripts",
+    "url": "https://github.com/provascripts"
+  },
+  "plugins": [
+    {
+      "name": "tupelo-honey",
+      "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+      "source": "./plugins/tupelo-honey",
+      "category": "productivity"
+    },
+    {
+      "name": "honey",
+      "description": "Write less code and say less about it.",
+      "source": "./skills",
+      "category": "productivity"
+    }
+  ]
+}

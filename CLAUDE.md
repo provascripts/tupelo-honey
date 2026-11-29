@@ -1,2 +1,3 @@
-@AGENTS.md
-@CONTRIBUTING.md
+@hooks/profile.txt
+
+Package maintenance: @CONTRIBUTING.md

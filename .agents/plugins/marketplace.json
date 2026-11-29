@@ -1,0 +1,55 @@
+{
+  "name": "provascripts",
+  "interface": {
+    "displayName": "Tupelo Honey"
+  },
+  "metadata": {
+    "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+    "version": "0.0.5"
+  },
+  "plugins": [
+    {
+      "name": "tupelo-honey",
+      "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+      "source": {
+        "source": "local",
+        "path": "./plugins/tupelo-honey"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity",
+      "license": "MIT",
+      "keywords": [
+        "opah",
+        "antirez",
+        "craft",
+        "honey"
+      ]
+    },
+    {
+      "name": "honey",
+      "description": "Three reflexive levers that cut agent token cost — less code (YAGNI/stdlib-first), less prose, denser agent-to-agent handoffs (ESON/compact-JSON) — plus on-demand satellites (review, eco, gain, compress) and a hive of read-only subagents. Auto-intensity lite/full/ultra; safety-critical paths stay exact.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/honey"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity",
+      "license": "MIT",
+      "keywords": [
+        "tokens",
+        "yagni",
+        "minimal",
+        "concise",
+        "cost",
+        "terse",
+        "subagents",
+        "handoff",
+        "eso"
+      ]
+    }
+  ]
+}

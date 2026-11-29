@@ -1,18 +1,22 @@
 {
   "name": "tupelo-honey",
-  "version": "0.0.4",
-  "description": "Standalone: write less code and craft dense source files with antirez's nine comment kinds, deep modules (Ousterhout), Pike/djb simplicity and SQLite-grade verification (Hipp). Carries the Honey levers it uses, no other plugin required; zero-token hooks check debt markers, comment drift and layout diagrams.",
+  "version": "0.0.5",
+  "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
   "author": {
     "name": "provascripts"
   },
+  "homepage": "https://github.com/provascripts/tupelo-honey",
+  "repository": "https://github.com/provascripts/tupelo-honey",
   "license": "MIT",
   "keywords": [
     "systems-programming",
     "token-efficiency",
     "antirez",
-    "honey-for-devs",
+    "honey",
     "deep-modules",
     "differential-fuzzing",
     "fault-injection"
-  ]
+  ],
+  "hooks": "./hooks/tupelo-hooks.json",
+  "skills": "./tupelo-skills/"
 }

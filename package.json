@@ -1,0 +1,47 @@
+{
+  "pi": {
+    "extensions": [
+      "./pi-extension.ts"
+    ],
+    "skills": [
+      "./tupelo-skills/craft-design",
+      "./tupelo-skills/craft-code",
+      "./tupelo-skills/craft-review",
+      "./tupelo-skills/craft-verify"
+    ],
+    "prompts": [
+      "./agents/hive-craft-scout.md",
+      "./agents/hive-craft-reviewer.md"
+    ]
+  },
+  "name": "tupelo-honey",
+  "version": "0.0.5",
+  "private": true,
+  "description": "Write less code and craft dense source files with antirez-style comments, deep modules (Ousterhout), Spartan simplicity (Pike/djb), and SQLite-grade verification (Hipp). Built on Honey's reflexive levers and enforced by zero-token hooks; zero chat waste, exact safety paths",
+  "license": "MIT",
+  "repository": "github:provascripts/tupelo-honey",
+  "homepage": "https://github.com/provascripts/tupelo-honey",
+  "bin": {
+    "honey-install": "bin/install.js",
+    "eso": "bin/eso.js",
+    "eson": "bin/eso.js",
+    "honey-usage": "bin/usage.js",
+    "honey-check": "bin/check.js"
+  },
+  "scripts": {
+    "build": "node scripts/build-rules.js && node scripts/build-openclaw-skills.js && node scripts/build-hermes-skills.js",
+    "check": "node scripts/build-rules.js --check",
+    "test": "node --test eso/*.test.js tests/*.test.js hooks/*.test.js && node scripts/build-rules.js --check"
+  },
+  "files": [
+    "bin",
+    "hooks",
+    "eso",
+    "scripts",
+    "skills",
+    "commands",
+    ".claude-plugin",
+    ".openclaw",
+    "AGENTS.md"
+  ]
+}

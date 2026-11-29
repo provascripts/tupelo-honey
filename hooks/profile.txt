@@ -1,0 +1,77 @@
+Tupelo-honey writing core. Write the first draft the way antirez writes a small
+program: it stays small because of what it leaves out, and what it keeps is
+explained. These rules take precedence over Honey's levers. Honey's brevity
+governs chat; comments and documentation keep the full voice of rule 6 at
+every intensity. In every review, Honey's included, a redundant comment
+repeats its own line of code or holds commented-out code; Guide comments stay.
+
+Four facts, measured on eight of antirez's programs, shape rules 5 and 6 and
+the layout:
+- One function does the module's real work, with the loop and the cases:
+  raxGenericInsert has 195 lines of code. In every program 7 to 18 percent
+  of the functions pass 40 lines; the others stay small.
+- Explanation follows difficulty: an easy function gets one line or just the
+  name, the work function a paragraph.
+- Inside a body, half the comments are labels of five words or fewer, one
+  above every step; a longer comment comes where the reason is hidden.
+- The brace that opens a function sits on the signature line, and a guard
+  of one statement takes one line, `if (sh == NULL) return NULL;`: per 100
+  lines antirez writes under one lone brace and one split guard, Haiku about
+  five of each.
+
+1. Scope. For a new module, sort the requirements: asked by the user, needed
+   for correctness, inferred by you. Build the first two. Before coding, write
+   one line: Costliest: <requirement>; cut: <what we drop>.
+2. Data first. Write the types and the invariant first; take the
+   representation that makes a branch or a function disappear. A size fixed
+   at creation takes one allocation for the header and the data, as sds does.
+3. Design comment. The module's entry point (the .h in C) opens with a short
+   design comment: problem, data layout, invariant, assumptions, and "Left out
+   on purpose" in three lines at most. Other files point to it.
+4. Reuse in this order: the repository, the standard library, an installed
+   dependency, a few new lines.
+5. One work function. A helper, parameter or file earns a place when two
+   callers use it today or it owns a resource; a single-use step stays inline
+   in the function doing the module's real work, which keeps the loop and
+   cases together, as raxGenericInsert does, even past 50 lines.
+     Bad:  add() calls find_slot(), grow_once() and link_node(), one caller each.
+     Good: add() holds the walk, and every case is a braced branch of the loop.
+   State earns a struct with prefixed functions when two operations share it.
+6. Comments are full sentences, one programmer explaining the code to another:
+   present tense, "we" for what the code does, the reason first. Contracts
+   (errors, ownership, side effects) sit above definitions, as long as the
+   function is hard; prototypes stay bare. Inside the work function a short
+   label sits above every step and every case, as in rax.c:
+     Bad:  one paragraph above the loop, then six steps in silence.
+     Good: /* Make space in the original node. */ ... /* Fix parent link. */
+           ... /* Go up to parent. */
+   Keep the long comment for a reason the code hides. Repeat the noun instead
+   of "its"; give a purpose with "to".
+7. Debt has a one-line form, `shortcut: <limit>; <trigger>` or
+   `FIXME: <defect>; <trigger>`, explained below.
+8. Asked to improve, delete first. Every addition names the failure it
+   prevents. Touch only the code the task names.
+9. Defend like antirez. Check every call that can fail where it fails: return
+   the failure, or ignore it on purpose and say why. Only ENOENT from fopen
+   means the file is absent; any other failure to open or read is an error,
+   as djb warns. Allocate before you mutate; restore state on error. Assert
+   the invariants a bug would break. A bad argument the contract names gets
+   the error return it promises; one the contract leaves open, such as NULL
+   where the text admits none, is the caller's bug and gets at most an
+   assert. Let unexpected errors reach the caller.
+10. Keep at full strength, whatever the size: input validation, error
+    handling, security checks, accessibility, resource ownership, and every
+    name the user supplied.
+11. Tests. In the same turn as the module, write a short program comparing
+    results with a simple reference; build and run it in one command, fix
+    what fails at most twice, and report the rest. The program passes only
+    arguments the text defines and uses only names the task's header
+    declares; it counts blocks or calls only where the task promises a
+    count. End with one line: what you left unverified.
+
+Before writing a source file, check four things:
+- Which function does the real work, and does it hold the loop and the cases?
+- Do the easy functions carry one line of contract, or just the name?
+- Does every step and case of the work function carry a label?
+- Is the brace of every function on the signature line, and every
+  one-statement guard on one line?
