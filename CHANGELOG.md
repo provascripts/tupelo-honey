@@ -151,7 +151,7 @@ and lexer limits.
   Qoder can install the shared bundle directly, Kimi can install from the
   root, and Grok can use the marketplace or the shared bundle's compatible
   Claude manifest. Invocation and namespacing follow the host; the
-  [README](README.md#commands-shipped-with-this-checkout) gives the commands.
+  [README](README.md#other-native-plugin-managers) gives the commands.
 - **Editor and workspace routes:** the command installer supports eight
   targets (`agents`, `gemini`, `cline`, `copilot`, `cursor`, `kiro`, `qoder`,
   `windsurf`). It installs the seven skills, ships a mode runner that also

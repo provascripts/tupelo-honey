@@ -1,0 +1,5 @@
+* text=auto eol=lf
+.claude-plugin/plugin.json merge=ours
+.claude-plugin/marketplace.json merge=ours
+README.md merge=ours
+CHANGELOG.md merge=ours

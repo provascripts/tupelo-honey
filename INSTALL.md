@@ -3,7 +3,7 @@
 tupelo-honey installs through a Claude Code plugin marketplace one-liner, a
 unified one-line installer that auto-detects every agent you have, or a manual
 per-tool copy. Pick whichever fits. Pi installs from git; see the
-[README](README.md#install-on-pi).
+[README](README.md#pi).
 
 If upstream Honey is installed, uninstall it first (`claude plugin uninstall
 honey@greenpt`), so that Honey is not loaded twice.
@@ -192,7 +192,7 @@ These files carry Honey's rule and are generated from `skills/honey/SKILL.md`;
 don't edit them by hand — edit the source and run `node scripts/build-rules.js`.
 For `/opah`, `/tupelo` and the craft skills in an editor, use
 `node scripts/build-tupelo-commands.mjs --install <target> <workspace>`
-(targets in the [README](README.md#install-commands-in-other-workspaces)).
+(targets in the [README](README.md#workspace-skills-and-editor-rules)).
 
 ## Uninstall
 
